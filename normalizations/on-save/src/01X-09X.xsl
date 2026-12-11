@@ -111,7 +111,7 @@
   -->
   <xsl:template match="datafield[@tag='035'][subfield[@code=('a', 'Z')][starts-with(., '(DE-600)') or starts-with(upper-case(.), 'ZDB-NEU')]]">
     <xsl:choose>
-      <xsl:when test="subfield[@code=('a', 'Z')][matches(., '^(\(DE-600\))?ZDB-NEU')]">
+      <xsl:when test="subfield[@code=('a', 'Z')][matches(., '^(\(DE-600\))?ZDB-NEU', 'i')]">
         <datafield tag="970" ind1="3" ind2=" ">
           <subfield code="a">{subfield[@code=('a', 'Z')] => replace('^\(DE-600\)', '')}</subfield>
         </datafield>
