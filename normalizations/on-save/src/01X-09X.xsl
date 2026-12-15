@@ -111,7 +111,7 @@
   -->
   <xsl:template match="datafield[@tag='035'][subfield[@code=('a', 'Z')][starts-with(., '(DE-600)') or starts-with(upper-case(.), 'ZDB-NEU')]]">
     <xsl:choose>
-      <xsl:when test="subfield[@code=('a', 'Z')][matches(., '^(\(DE-600\))?ZDB-NEU')]">
+      <xsl:when test="subfield[@code=('a', 'Z')][matches(., '^(\(DE-600\))?ZDB-NEU', 'i')]">
         <datafield tag="970" ind1="3" ind2=" ">
           <subfield code="a">{subfield[@code=('a', 'Z')] => replace('^\(DE-600\)', '')}</subfield>
         </datafield>
@@ -210,8 +210,7 @@
       Eintragungen mit einem `$$2` werden unverändert übernommen, genauso wie alle Eintragungen, die nicht
       dem regulären Ausdruck `^([012][0-9]|3[01])\.(0[0-9]|1[012])\.[0-9]{4}$` entsprechen.
   -->
-  <xsl:template match="datafield[@tag='046'][not(subfield[@code='2'])]/subfield[@code=('j', 'k', 'l', 'm', 'n')][matches(., '^(([012][0-9]|3[01])\.(0[0-9]|1[012])\.([0-9]{4}))|
-                       $')]">
+  <xsl:template match="datafield[@tag='046'][not(subfield[@code='2'])]/subfield[@code=('j', 'k', 'l', 'm', 'n')][matches(., '^(([012][0-9]|3[01])\.(0[0-9]|1[012])\.([0-9]{4}))|$')]">
     <subfield code="{@code}">{replace(., "^([012][0-9]|3[01])\.(0[0-9]|1[012])\.([0-9]{4})$", "$3$2$1")}</subfield>
   </xsl:template>
 
