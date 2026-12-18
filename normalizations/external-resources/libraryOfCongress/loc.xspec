@@ -146,6 +146,24 @@
     </x:expect>
   </x:scenario>
 
+  <x:scenario label="9XX">
+    <x:context>
+      <datafield tag="900" ind1=" " ind2=" ">
+        <subfield code="a">900 wird gelöscht</subfield>
+      </datafield>
+      <datafield tag="911" ind1=" " ind2=" ">
+        <subfield code="a">911 wird gelöscht</subfield>
+      </datafield>
+      <datafield tag="912" ind1=" " ind2=" ">
+        <subfield code="a">912 bleibt</subfield>
+      </datafield>
+      <datafield tag="913" ind1=" " ind2=" ">
+        <subfield code="a">913 wird gelöscht</subfield>
+      </datafield>
+    </x:context>
+    <x:expect label="Alle bis auf 912 gelöscht" />
+  </x:scenario>
+
   <x:scenario label="full record" pending="not all implemented">
     <x:context>
       <record>
