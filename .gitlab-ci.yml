@@ -23,7 +23,6 @@ compile:
     expire_in: 30 days
     paths:
       - dist/*
-      - test/*
     reports:
       junit: dist/test/xspec/*junit.xml
 

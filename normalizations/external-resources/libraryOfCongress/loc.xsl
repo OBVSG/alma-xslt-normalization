@@ -7,13 +7,14 @@
   <xsl:mode on-no-match="shallow-copy" />
   <!--~doc:global
       Diese Normalisierung sorgt dafür, dass Datensätze, die von der Library of Congress importiert werden, an den Verbundstandard angepasst werden.
+
+      `mrclib` sowie Templates und mode declaration für `sort` sind über `common.xsl` importiert.
       @title External resource: Library of Congress
   -->
   <!--~doc:stylesheet
       @title loc.xsl
   -->
 
-  <xsl:include href="../../../mrclib-xslt/xslt/mrclib.xsl" />
   <xsl:import href="../common/common.xsl" />
 
   <!--
@@ -27,9 +28,9 @@
     </xsl:variable>
 
     <record>
-      <xsl:perform-sort select="$fields">
+      <xsl:apply-templates select="$fields" mode="sort">
         <xsl:sort select="@tag" />
-      </xsl:perform-sort>
+      </xsl:apply-templates>
     </record>
   </xsl:template>
 
@@ -69,5 +70,10 @@
     <xsl:text>{mrclib:remove-isbd(.)}</xsl:text>
   </xsl:template>
 
+  <!--
+      Entferne `9XX`.
+      @_marcFields 9XX
+  -->
+  <xsl:template match="datafield[starts-with(@tag, '9')]" />
 
  </xsl:stylesheet>

@@ -9,6 +9,8 @@
 
   <!--~doc:global
       Transformationen für den SRU-Import aus der Schweizerischen Nationalbibliothek
+
+      Dieses Stylesheet basiert auf `ag-kva.xsl`.
       @title Import SNB
   -->
 
@@ -18,10 +20,8 @@
   -->
 
   <xsl:mode on-no-match="shallow-copy" />
-  <xsl:mode name="sort" on-no-match="shallow-copy" />
 
-  <xsl:include href="../../../mrclib-xslt/xslt/mrclib.xsl" />
-  <xsl:import href="../common/common.xsl" />
+  <xsl:import href="../ag-kva/ag-kva.xsl" />
 
   <xsl:template match="record">
     <xsl:variable name="transformedFields" as="node()*">

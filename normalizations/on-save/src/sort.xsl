@@ -83,7 +83,7 @@
   -->
   <xsl:template match="datafield[@tag=('600', '610', '611', '630', '650', '651')]" mode="sort">
     <xsl:call-template name="mrclib:sortSubfieldsToEnd">
-      <xsl:with-param name="sortSpec" select="('0', '1', '2', '3', '4', '7', '9')" />
+      <xsl:with-param name="sortSpec" select="('0', '1', '2', '3', '4e', '7', '9')" />
     </xsl:call-template>
   </xsl:template>
 
