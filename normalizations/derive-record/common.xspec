@@ -32,6 +32,15 @@
       <x:expect label="entfernt">
       </x:expect>
     </x:scenario>
+    <x:scenario label="9704#$$b">
+      <x:context>
+        <datafield tag="970" ind1="4" ind2=" ">
+          <subfield code="b">DE-101</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="entfernt" />
+    </x:scenario>
+
   </x:scenario>
 
 </x:description>

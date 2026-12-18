@@ -27,4 +27,11 @@
   -->
   <xsl:template match="subfield[@code='9'][starts-with(., 'O:cgwrk')]" />
 
+  <!--
+      Entferne `9704#$$b` mit ISIL der Importquelle. Bei abgeleiteten Datensätzen wäre das eine Falschinformation.
+      @_marcFields 970
+  -->
+  <xsl:template match="datafield[@tag='970'][@ind1='4'][@ind2=' '][subfield[@code='b']]" />
+
+
 </xsl:stylesheet>
