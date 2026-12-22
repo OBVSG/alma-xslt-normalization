@@ -45,12 +45,12 @@
                    testMain="normalizations/external-resources/ag-kva/ag-kva.xspec" />
     <transformation name="Import SLSP"
                    distName="OBV_EXTR_SLSP"
-                   main="normalizations/external-resources/slsp/slsp.xsl"
-                   testMain="normalizations/external-resources/slsp/slsp.xspec" />
+                   main="normalizations/external-resources/ch/slsp/slsp.xsl"
+                   testMain="normalizations/external-resources/ch/slsp/slsp.xspec" />
     <transformation name="Import SNB"
                    distName="OBV_EXTR_SNB"
-                   main="normalizations/external-resources/snb/snb.xsl"
-                   testMain="normalizations/external-resources/snb/snb.xspec" />
+                   main="normalizations/external-resources/ch/snb/snb.xsl"
+                   testMain="normalizations/external-resources/ch/snb/snb.xspec" />
     <transformation name="AI-Assistant"
                    distName="OBV_AI_assistant"
                    main="normalizations/ai-assistant/ai-assistant.xsl"

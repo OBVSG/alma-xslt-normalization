@@ -37,6 +37,9 @@
       <xsl:apply-templates>
         <xsl:with-param name="meta" select="$meta" tunnel="yes" />
       </xsl:apply-templates>
+      <xsl:if test="not(controlfield[@tag='007'])">
+        <xsl:call-template name="create007" />
+      </xsl:if>
       <datafield tag="970" ind1="4" ind2=" ">
         <subfield code="b">{if ($meta('isil')) then $meta('isil') else 'DE-599'}</subfield>
       </datafield>
@@ -341,12 +344,17 @@
 
   <!--
       Verschiebe Information von `889 $$w` nach `9704#$$aZDB-Verlierersatz; Gewinnersatz: {889##$$w}`.
+
+      Gilt nur für ZDB-Datensätze. Sollte das woanders herkommen, wird das Feld ignoriert.
       @_marcFields 889 970
   -->
   <xsl:template match="datafield[@tag='889'][subfield[@code='w']]">
-    <datafield tag="970" ind1="4" ind2=" ">
-      <subfield code="a">ZDB-Verlierersatz; Gewinnersatz: {subfield[@code='w']}</subfield>
-    </datafield>
+    <xsl:param name="meta" tunnel="yes" />
+    <xsl:if test="$meta('isil') eq 'DE-600'">
+      <datafield tag="970" ind1="4" ind2=" ">
+        <subfield code="a">ZDB-Verlierersatz; Gewinnersatz: {subfield[@code='w']}</subfield>
+      </datafield>
+    </xsl:if>
   </xsl:template>
 
   <!--
