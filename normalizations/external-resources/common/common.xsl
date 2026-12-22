@@ -129,16 +129,6 @@
   </xsl:template>
 
   <!--
-      Füge Nichtsortierzeichen Feldern ein, die entsprechende Indikatoren haben.
-      @_marcFields 130 630 730 222 240 242 243 245 830
-  -->
-  <xsl:template match="datafield[(@tag = ('130', '630', '730') and @ind1 ne '0')
-                       or (@tag = ('222', '240', '242', '243', '245', '830') and @ind2 ne '0')]
-                       /subfield[@code='a']">
-    <subfield code="a">{mrclib:non-filing-chars(.)}</subfield>
-  </xsl:template>
-
-  <!--
       Füge Nichtsortierzeicen in `880` ein.
       @_marcFields
   -->
@@ -238,7 +228,7 @@
     <subfield code="w"></subfield>
   </xsl:template>
 
-   <!--
+  <!--
       Verschiebe `800`, `810`, `811` nach `830#0`, lösche alle Subfelder außer
       `$$v` und `$$w`. Behalte den Wert in `$$w`, wenn aus OBV oder ZDB, sonst
       leeres `$$w` einfügen.
@@ -312,6 +302,7 @@
   -->
   <xsl:variable name="tagsToDelete"
                 select="('037', '361')" />
+
   <!--
       Felder, die immer gelöscht werden sollten. Das sind `037`, `361`
       @_marcFields 037 361
@@ -330,5 +321,21 @@
       @_marcFields MOD SRC
   -->
   <xsl:template match="datafield[@tag=('MOD', 'SRC')]" />
+
+  <!--
+      Erstelle `007` je nach `LDR/06`.
+      @context record
+  -->
+  <xsl:template name="create007">
+    <xsl:variable name="ldr06" select="substring(leader, 7, 1)" />
+    <xsl:choose>
+      <xsl:when test="$ldr06 eq 'a'">
+        <controlfield tag="007">tu</controlfield>
+      </xsl:when>
+      <xsl:when test="$ldr06 eq 'c'">
+        <controlfield tag="007">qu</controlfield>
+      </xsl:when>
+    </xsl:choose>
+  </xsl:template>
 
 </xsl:stylesheet>

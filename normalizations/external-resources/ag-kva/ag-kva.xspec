@@ -113,7 +113,7 @@
             <subfield code="b">txt</subfield>
           </datafield>
         </x:context>
-        <x:expect label="LDR/06=a" test="leader">
+        <x:expect label="LDR/06=a" test="/leader">
           <leader>02509nam a2200685 c 4500</leader>
         </x:expect>
       </x:scenario>
@@ -914,23 +914,32 @@
       </x:scenario>
       <x:scenario label="ZDB-Verlierersatz mit 889">
         <x:context>
-          <datafield tag="889" ind1=" " ind2=" ">
-            <subfield code="w">(DE-101)1340592517</subfield>
-          </datafield>
-          <datafield tag="889" ind1=" " ind2=" ">
-            <subfield code="w">(DE-101)97042342X</subfield>
-          </datafield>
+          <record>
+            <datafield tag="MOD" ind1=" " ind2=" ">
+              <subfield code="I">DE-600</subfield>
+            </datafield>
+            <datafield tag="889" ind1=" " ind2=" ">
+              <subfield code="w">(DE-101)1340592517</subfield>
+            </datafield>
+            <datafield tag="889" ind1=" " ind2=" ">
+              <subfield code="w">(DE-101)97042342X</subfield>
+            </datafield>
+          </record>
         </x:context>
         <x:expect label="9704# erstellt">
-          <datafield tag="970" ind1="4" ind2=" ">
-            <subfield code="a">ZDB-Verlierersatz; Gewinnersatz: (DE-101)1340592517</subfield>
-          </datafield>
-          <datafield tag="970" ind1="4" ind2=" ">
-            <subfield code="a">ZDB-Verlierersatz; Gewinnersatz: (DE-101)97042342X</subfield>
-          </datafield>
+          <record>
+            <datafield tag="970" ind1="4" ind2=" ">
+              <subfield code="a">ZDB-Verlierersatz; Gewinnersatz: (DE-101)1340592517</subfield>
+            </datafield>
+            <datafield tag="970" ind1="4" ind2=" ">
+              <subfield code="a">ZDB-Verlierersatz; Gewinnersatz: (DE-101)97042342X</subfield>
+            </datafield>
+            <datafield tag="970" ind1="4" ind2=" ">
+              <subfield code="b">DE-600</subfield>
+            </datafield>
+          </record>
         </x:expect>
       </x:scenario>
-
     </x:scenario>
     <x:scenario label="9XX">
       <x:scenario label="Datensatz der DNB">
@@ -972,7 +981,7 @@
             </datafield>
           </record>
         </x:context>
-        <x:expect label="alle 9XX außer 912 entfernt (9704# wird immer gebildet)" test="record/datafield[starts-with(@tag, '9')]">
+        <x:expect label="alle 9XX außer 912 entfernt (9704# wird immer gebildet)" test="/record/datafield[starts-with(@tag, '9')]">
           <datafield tag="912" ind1=" " ind2=" ">
             <subfield code="a">Feld 912 bleibt immer</subfield>
           </datafield>

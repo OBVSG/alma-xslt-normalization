@@ -20,7 +20,7 @@ Die erste ist nur notwendig, wenn -- wie für die AG KVA -- eine Normalisierung 
     <xsl:copy>
       <xsl:apply-templates select="node()|@*" />
       <datafield tag="MOD" ind1=" " ind2=" ">
-        <subfield code="I">DE-604</subfield>
+        <subfield code="I">DE-101</subfield>
       </datafield>
       <datafield tag="SRC" ind1=" " ind2=" ">
         <subfield code="S">extr</subfield>
@@ -30,9 +30,7 @@ Die erste ist nur notwendig, wenn -- wie für die AG KVA -- eine Normalisierung 
 </xsl:stylesheet>
 ```
 
-
-
-In `MOD` kommt der ISIL der jeweiligen Quelle, der Rest bleibt gleich. Diese Daten werden von der nachfolgenden Normalisierung aufgegriffen, um `040` zu befüllen, Weichen zu stellen etc.
+In `MOD` kommt der ISIL der jeweiligen Quelle (im Beispiel DE-101), der Rest bleibt gleich. Diese Daten werden von der nachfolgenden Normalisierung aufgegriffen, um `040` zu befüllen, Weichen zu stellen etc.
 
 ### `OBV_EXTR_XXX`
 Die eigentlichen Normalisierungen. Sie alle erben von `common/common.xsl`, was sie importieren (nicht `xsl:include`, damit Regeln überschrieben werden können). SLSP und SNB erben wiederum von `ag-kva/ag-kva.xsl`.

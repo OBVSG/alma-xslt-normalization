@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+               xmlns:marc="http://www.loc.gov/MARC21/slim"
+               stylesheet="slsp.xsl">
+
+  <x:scenario label="SLSP">
+    <x:scenario label="Felder löschen">
+      <x:context>
+        <datafield tag="024" ind1=" " ind2=" ">
+          <subfield code="a">https://permalink.snl.ch/123456</subfield>
+        </datafield>
+        <datafield tag="035" ind1=" " ind2=" ">
+          <subfield code="a">(DE-599)OBVAC12345678</subfield>
+        </datafield>
+        <datafield tag="035" ind1=" " ind2=" ">
+          <subfield code="a">(DE-600)123456-7</subfield>
+        </datafield>
+        <datafield tag="035" ind1=" " ind2=" ">
+          <subfield code="a">(CH-XXX)123456789</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="">
+        <datafield tag="035" ind1=" " ind2=" ">
+          <subfield code="a">(DE-599)OBVAC12345678</subfield>
+        </datafield>
+        <datafield tag="035" ind1=" " ind2=" ">
+          <subfield code="a">(DE-600)123456-7</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="sf6">
+      <x:context>
+        <datafield tag="245" ind1="0" ind2="0">
+          <subfield code="a">Titel</subfield>
+          <subfield code="6">880-01</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="SF6 gelöscht">
+        <datafield tag="245" ind1="0" ind2="0">
+          <subfield code="a">Titel</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="nicht-GND-link">
+      <x:context>
+        <datafield tag="100" ind1="1" ind2=" ">
+          <subfield code="a">Mustermann, Dieter</subfield>
+          <subfield code="0">(DE-588)1234567</subfield>
+          <subfield code="0">(RERO)1234567</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="entfernt">
+        <datafield tag="100" ind1="1" ind2=" ">
+          <subfield code="a">Mustermann, Dieter</subfield>
+          <subfield code="0">(DE-588)1234567</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="506 SFa">
+      <x:context>
+        <datafield tag="506" ind1=" " ind2=" ">
+          <subfield code="a">SFa</subfield>
+          <subfield code="b">SFb</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="entfernt">
+        <datafield tag="506" ind1=" " ind2=" ">
+          <subfield code="b">SFb</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+
+  </x:scenario>
+
+</x:description>

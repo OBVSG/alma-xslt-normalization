@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+               xmlns:marc="http://www.loc.gov/MARC21/slim"
+               stylesheet="ch-common.xsl">
+
+  <x:scenario label="SLSP">
+    <x:scenario label="EKI">
+      <x:scenario label="SLSP">
+        <x:context>
+          <record>
+            <controlfield tag="001">991170911425705501</controlfield>
+            <datafield tag="MOD" ind1=" " ind2=" ">
+              <subfield code="I">CH-ZuSLS</subfield>
+            </datafield>
+          </record>
+        </x:context>
+        <x:expect label="EKI mit Präfix SLS generiert" test="/record/datafield[@tag='035']">
+          <datafield tag="035" ind1=" " ind2=" ">
+            <subfield code="a">(DE-599)SLS991170911425705501</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+      <x:scenario label="SNB">
+        <x:context>
+          <record>
+            <controlfield tag="001">991019253127503976</controlfield>
+            <datafield tag="MOD" ind1=" " ind2=" ">
+              <subfield code="I">CH-000001-5</subfield>
+            </datafield>
+          </record>
+        </x:context>
+        <x:expect label="EKI mit Präfix SNB generiert" test="/record/datafield[@tag='035']">
+          <datafield tag="035" ind1=" " ind2=" ">
+            <subfield code="a">(DE-599)SNB991019253127503976</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="0XX">
+      <x:scenario label="040 mit wiederholtem SFe">
+        <x:context>
+          <datafield tag="040" ind1=" " ind2=" ">
+            <subfield code="b">ger</subfield>
+            <subfield code="c">NjHacl</subfield>
+            <subfield code="e">rda</subfield>
+            <subfield code="e">rak</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="alle außer erstem SFe gelöscht">
+          <datafield tag="040" ind1=" " ind2=" ">
+            <subfield code="b">ger</subfield>
+            <subfield code="c">NjHacl</subfield>
+            <subfield code="e">rda</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="2XX">
+      <x:scenario label="260 mit SFe etc.">
+        <x:context>
+          <datafield tag="260" ind1=" " ind2=" ">
+            <subfield code="a">SFa1</subfield>
+            <subfield code="b">SFb1</subfield>
+            <subfield code="c">SFc1</subfield>
+          </datafield>
+          <datafield tag="260" ind1="2" ind2=" ">
+            <subfield code="a">SFa</subfield>
+            <subfield code="b">SFb</subfield>
+            <subfield code="c">SFc</subfield>
+            <subfield code="e">SFe</subfield>
+            <subfield code="f">SFf</subfield>
+            <subfield code="g">SFg</subfield>
+            <subfield code="3">SF3</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="in 264 umgewandelt, wenn nötig in mehrere Felder aufgeteilt">
+          <datafield tag="264" ind1=" " ind2="1">
+            <subfield code="a">SFa1</subfield>
+            <subfield code="b">SFb1</subfield>
+            <subfield code="c">SFc1</subfield>
+          </datafield>
+          <datafield tag="264" ind1="2" ind2="1">
+            <subfield code="a">SFa</subfield>
+            <subfield code="b">SFb</subfield>
+            <subfield code="c">SFc</subfield>
+            <subfield code="3">SF3</subfield>
+          </datafield>
+          <datafield tag="264" ind1="2" ind2="3">
+            <subfield code="a">SFe</subfield>
+            <subfield code="b">SFf</subfield>
+            <subfield code="c">SFg</subfield>
+            <subfield code="3">SF3</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="5XX">
+      <x:scenario label="588">
+        <x:context>
+          <datafield tag="588" ind1="x" ind2="y">
+            <subfield code="a">Publication to be resumed by F&amp;amp;W Publications, Inc.in Oct. 2009.</subfield>
+            <subfield code="5">EZB</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="nach 500 verschoben">
+          <datafield tag="500" ind1=" " ind2=" ">
+            <subfield code="a">Publication to be resumed by F&amp;amp;W Publications, Inc.in Oct. 2009.</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="6XX">
+      <x:scenario label="690, 991, keine anderen 6XX">
+        <x:context>
+          <datafield tag="690" ind1=" " ind2=" ">
+            <subfield code="a">Obskurer Term 690</subfield>
+            <subfield code="2">dummyvocab</subfield>
+          </datafield>
+          <datafield tag="691" ind1=" " ind2=" ">
+            <subfield code="a">Obskurer Term 691</subfield>
+            <subfield code="2">dummyvocab2</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="in 653 geändert, SF2 gelöscht">
+          <datafield tag="653" ind1=" " ind2=" ">
+            <subfield code="a">Obskurer Term 690</subfield>
+          </datafield>
+          <datafield tag="653" ind1=" " ind2=" ">
+            <subfield code="a">Obskurer Term 691</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+      <x:scenario label="655 ind1">
+        <x:context>
+          <datafield tag="655" ind1="X" ind2="7">
+            <subfield code="a">Hochschulschrift</subfield>
+            <subfield code="0">(DE-588)4113937-9</subfield>
+            <subfield code="2">gnd-content</subfield>
+          </datafield>
+          <datafield tag="655" ind1="X" ind2="7">
+            <subfield code="c">d</subfield>
+            <subfield code="b">Black</subfield>
+            <subfield code="c">f</subfield>
+            <subfield code="b">Hmong</subfield>
+            <subfield code="c">m</subfield>
+            <subfield code="b">cotton</subfield>
+            <subfield code="c">k</subfield>
+            <subfield code="b">courtship</subfield>
+            <subfield code="c">t</subfield>
+            <subfield code="a">balls.</subfield>
+            <subfield code="2">aat</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="je nach Sachverhalt gesetzt">
+          <datafield tag="655" ind1=" " ind2="7">
+            <subfield code="a">Hochschulschrift</subfield>
+            <subfield code="0">(DE-588)4113937-9</subfield>
+            <subfield code="2">gnd-content</subfield>
+          </datafield>
+          <datafield tag="655" ind1="0" ind2="7">
+            <subfield code="c">d</subfield>
+            <subfield code="b">Black</subfield>
+            <subfield code="c">f</subfield>
+            <subfield code="b">Hmong</subfield>
+            <subfield code="c">m</subfield>
+            <subfield code="b">cotton</subfield>
+            <subfield code="c">k</subfield>
+            <subfield code="b">courtship</subfield>
+            <subfield code="c">t</subfield>
+            <subfield code="a">balls.</subfield>
+            <subfield code="2">aat</subfield>
+          </datafield>
+        </x:expect>
+        <x:scenario label="655 GND-Begriff ohne GND-Nummer">
+          <x:context>
+            <datafield tag="655" ind1=" " ind2="7">
+              <subfield code="a">Ausstellungskatalog</subfield>
+              <subfield code="x">KHD Motorenmuseum</subfield>
+              <subfield code="y">20.09.2001-04.10.2001</subfield>
+              <subfield code="z">Köln</subfield>
+            </datafield>
+            <datafield tag="655" ind1=" " ind2=" ">
+              <subfield code="a">Aufsatzsammlung</subfield>
+            </datafield>
+            <datafield tag="655" ind1=" " ind2="7">
+              <subfield code="a">Unbekannter Term</subfield>
+              <subfield code="2">dummyvoc</subfield>
+            </datafield>
+          </x:context>
+          <x:expect label="Nummer und SF2 ergänzt">
+            <datafield tag="655" ind1=" " ind2="7">
+              <subfield code="a">Ausstellungskatalog</subfield>
+              <subfield code="x">KHD Motorenmuseum</subfield>
+              <subfield code="y">20.09.2001-04.10.2001</subfield>
+              <subfield code="z">Köln</subfield>
+              <subfield code="0">(DE-588)4135467-9</subfield>
+              <subfield code="2">gnd-content</subfield>
+            </datafield>
+            <datafield tag="655" ind1=" " ind2="7">
+              <subfield code="a">Aufsatzsammlung</subfield>
+              <subfield code="0">(DE-588)4143413-4</subfield>
+              <subfield code="2">gnd-content</subfield>
+            </datafield>
+            <datafield tag="655" ind1=" " ind2="7">
+              <subfield code="a">Unbekannter Term</subfield>
+              <subfield code="2">dummyvoc</subfield>
+            </datafield>
+          </x:expect>
+        </x:scenario>
+      </x:scenario>
+      <x:scenario label="690, 991, 610 vorhanden">
+        <x:context>
+          <datafield tag="610" ind1=" " ind2=" ">
+            <subfield code="a">ACME Corp.</subfield>
+          </datafield>
+          <datafield tag="690" ind1=" " ind2=" ">
+            <subfield code="a">Obskurer Term 690</subfield>
+            <subfield code="2">dummyvocab</subfield>
+          </datafield>
+          <datafield tag="691" ind1=" " ind2=" ">
+            <subfield code="a">Obskurer Term 691</subfield>
+            <subfield code="2">dummyvocab2</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="gelöscht">
+          <datafield tag="610" ind1=" " ind2=" ">
+            <subfield code="a">ACME Corp.</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="7XX">
+      <x:scenario label="77X/78X ohne $$w">
+        <x:context>
+          <datafield tag="773" ind1="0" ind2="8">
+            <subfield code="i">Enthalten in</subfield>
+            <subfield code="t">Erwerbsarbeit und Digitalisierung / Hrsg. Christine Stelzer-Orthofer</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="$$w hinzugefügt">
+          <datafield tag="773" ind1="0" ind2="8">
+            <subfield code="i">Enthalten in</subfield>
+            <subfield code="t">Erwerbsarbeit und Digitalisierung / Hrsg. Christine Stelzer-Orthofer</subfield>
+            <subfield code="w"></subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="8XX">
+      <x:scenario label="wiederholte 830">
+        <x:context>
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w">(DE-600)1234567</subfield>
+            <subfield code="v">1</subfield>
+          </datafield>
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w">(CH-XXX)1234567</subfield>
+            <subfield code="v">1</subfield>
+          </datafield>
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w">(CH-XXX)1234567</subfield>
+            <subfield code="v">2</subfield>
+          </datafield>
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w">(CH-XXX)1234567</subfield>
+            <subfield code="v">3</subfield>
+          </datafield>
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w">(CH-XXX)1234567</subfield>
+            <subfield code="v">3</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="dedupliziert">
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w">(DE-600)1234567</subfield>
+            <subfield code="v">1</subfield>
+          </datafield>
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w"></subfield>
+            <subfield code="v">2</subfield>
+          </datafield>
+          <datafield tag="830" ind1=" " ind2="0">
+            <subfield code="w"></subfield>
+            <subfield code="v">3</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="ISBD-Interpunktion">
+      <x:context>
+        <record>
+          <datafield tag="264" ind1=" " ind2="1">
+            <subfield code="a">Graz:</subfield>
+            <subfield code="b">Leykam,</subfield>
+            <subfield code="c">2026</subfield>
+          </datafield>
+        </record>
+      </x:context>
+      <x:expect label="ISB-Interpunktion gelöscht" test="/record/datafield[@tag='264']">
+        <datafield tag="264" ind1=" " ind2="1">
+          <subfield code="a">Graz</subfield>
+          <subfield code="b">Leykam</subfield>
+          <subfield code="c">2026</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+  </x:scenario>
+</x:description>
