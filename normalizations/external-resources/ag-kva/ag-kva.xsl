@@ -77,6 +77,11 @@
                        ]/subfield[@code='2'][.='gnd']" />
 
   <!--
+      Entferne `$$0` aus 1XX, 240, 7XX, wenn es keine GND-Nummer enthält.
+      @_marcFields 1XX 100 110 111 130 240 7XX 700 710 711 730 751 8XX 800 810 830
+  -->
+  <xsl:template match="datafield[matches(@tag, '^[1267]')]/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
+  <!--
       Setze beim BVB `LDR/06=a`, wenn es sich um ein E-Book handelt. Der BVB codiert E-Books mit `LDR/06=m`.
       @_marcFields leader
   -->
