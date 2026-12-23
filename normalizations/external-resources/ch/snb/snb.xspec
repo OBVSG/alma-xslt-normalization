@@ -3,6 +3,252 @@
                xmlns:marc="http://www.loc.gov/MARC21/slim"
                stylesheet="snb.xsl">
 
-  <x:scenario label="nope" pending="yes"></x:scenario>
+  <x:scenario label="Schweizerische Nationalbibliothek">
+    <x:scenario label="Felder löschen">
+      <x:context>
+        <datafield tag="024" ind1="8" ind2=" ">
+          <subfield code="a">12345678</subfield>
+        </datafield>
+        <datafield tag="085" ind1=" " ind2=" ">
+          <subfield code="a">Feld 085</subfield>
+        </datafield>
+        <datafield tag="090" ind1=" " ind2=" ">
+          <subfield code="a">Feld 090</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">Irgendeine 500. Bleibt.</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">Katalogisat maschinell erstellt</subfield>
+        </datafield>
+        <datafield tag="506" ind1="0" ind2=" ">
+          <subfield code="a">5060#, bleibt</subfield>
+        </datafield>
+        <datafield tag="506" ind1="1" ind2=" ">
+          <subfield code="a">5061#, geht</subfield>
+        </datafield>
+        <datafield tag="516" ind1=" " ind2=" ">
+          <subfield code="a">Irgendeine 516, bleibt</subfield>
+        </datafield>
+        <datafield tag="516" ind1=" " ind2=" ">
+          <subfield code="a">string 'pdf' kleingeschrieben, geht</subfield>
+        </datafield>
+        <datafield tag="516" ind1=" " ind2=" ">
+          <subfield code="a">string &quot;PDF&quot;, großgeschrieben, geht</subfield>
+        </datafield>
+        <datafield tag="535" ind1=" " ind2=" ">
+          <subfield code="a">Feld 535</subfield>
+        </datafield>
+        <datafield tag="583" ind1=" " ind2=" ">
+          <subfield code="a">Feld 583</subfield>
+        </datafield>
+        <datafield tag="595" ind1=" " ind2=" ">
+          <subfield code="a">Feld 595</subfield>
+        </datafield>
+        <datafield tag="598" ind1=" " ind2=" ">
+          <subfield code="a">Feld 598</subfield>
+        </datafield>
+        <datafield tag="856" ind1="4" ind2="0">
+          <subfield code="u">https://www.fonoteca.ch/123456</subfield>
+        </datafield>
+        <datafield tag="856" ind1="4" ind2=" ">
+          <subfield code="a">https://www.obvsg.at</subfield>
+          <subfield code="x">bleibt</subfield>
+        </datafield>
+        <datafield tag="880" ind1=" " ind2=" ">
+          <subfield code="a">Feld 880</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="die richtigen Felder gelöscht">
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">Irgendeine 500. Bleibt.</subfield>
+        </datafield>
+        <datafield tag="506" ind1="0" ind2=" ">
+          <subfield code="a">5060#, bleibt</subfield>
+        </datafield>
+        <datafield tag="516" ind1=" " ind2=" ">
+          <subfield code="a">Irgendeine 516, bleibt</subfield>
+        </datafield>
+        <datafield tag="856" ind1="4" ind2=" ">
+          <subfield code="a">https://www.obvsg.at</subfield>
+          <subfield code="x">bleibt</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="Subfelder löschen">
+      <x:context>
+        <datafield tag="022" ind1=" " ind2=" ">
+          <subfield code="a">022SFa, bleibt</subfield>
+          <subfield code="0">022SF0, geht</subfield>
+          <subfield code="1">022SF1, geht</subfield>
+          <subfield code="2">022SF2, geht</subfield>
+          <subfield code="6">022SF6, geht</subfield>
+          <subfield code="8">022SF8, geht</subfield>
+        </datafield>
+        <datafield tag="240" ind1="1" ind2="0">
+          <subfield code="a">240SFa, bleibt</subfield>
+          <subfield code="2">240SF2, geht</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">Beliebige Fußnote</subfield>
+          <subfield code="9">SF9, geht, egal in welchem Feld</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="die richtigen Subfelder gelöscht">
+        <datafield tag="022" ind1=" " ind2=" ">
+          <subfield code="a">022SFa, bleibt</subfield>
+        </datafield>
+        <datafield tag="240" ind1="1" ind2="0">
+          <subfield code="a">240SFa, bleibt</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">Beliebige Fußnote</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="008">
+      <x:scenario label="normale mono">
+        <x:context>
+          <record>
+            <leader>#####nam#a22######c#4500</leader>
+            <controlfield tag="007">tu</controlfield>
+            <controlfield tag="008">######|????####|||###########|||#|#####c</controlfield>
+          </record>
+        </x:context>
+        <x:expect label="keine Änderung" test="/record/controlfield[@tag='008']">
+          <controlfield tag="008">######|????####|||###########|||#|#####c</controlfield>
+        </x:expect>
+      </x:scenario>
+      <x:scenario label="007 cr">
+        <x:context>
+          <record>
+            <leader>#####nai#a22######c#4500</leader>
+            <controlfield tag="007">cr</controlfield>
+            <controlfield tag="008">######X????9999|||#|#d|X|#||#0###|2####c</controlfield>
+          </record>
+        </x:context>
+        <x:expect label="008/06=c" test="/record/controlfield[@tag='008']">
+          <controlfield tag="008">######c????9999|||#|#d|o|#||#0###|2####c</controlfield>
+        </x:expect>
+      </x:scenario>
+      <x:scenario label="007 cr">
+        <x:context>
+          <record>
+            <leader>#####nam#a22######c#4500</leader>
+            <controlfield tag="007">cr#|||||||||||</controlfield>
+            <controlfield tag="008">######s????####||||||||X||||#00|#||####c</controlfield>
+          </record>
+        </x:context>
+        <x:expect label="008/23=o" test="/record/controlfield[@tag='008']">
+            <controlfield tag="008">######s????####||||||||o||||#00|#||####c</controlfield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="019">
+      <x:context>
+        <datafield tag="019" ind1=" " ind2=" ">
+          <subfield code="a">019SFa, bleibt</subfield>
+          <subfield code="5">019SF5, geht</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="nach 591 transferiert">
+        <datafield tag="591" ind1=" " ind2=" ">
+          <subfield code="a">019SFa, bleibt</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="028">
+      <x:context>
+        <datafield tag="028" ind1="X" ind2="X">
+          <subfield code="a">028SFa</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="indikatoren gesetzt">
+        <datafield tag="028" ind1="5" ind2="2">
+          <subfield code="a">028SFa</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="264 SFccop*">
+      <x:context>
+        <datafield tag="264" ind1=" " ind2="4">
+          <subfield code="c">cop 2024</subfield>
+        </datafield>
+        <datafield tag="264" ind1="0" ind2="4">
+          <subfield code="c">cop2025</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="">
+        <datafield tag="264" ind1=" " ind2="4">
+          <subfield code="c">© 2024</subfield>
+        </datafield>
+        <datafield tag="264" ind1=" " ind2="4">
+          <subfield code="c">© 2025</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="773">
+      <x:scenario label="77308">
+        <x:context>
+          <datafield tag="773" ind1="0" ind2="8">
+            <subfield code="w">123456</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="gelöscht - NB liefert hier nur Bindeeinheiten" />
+      </x:scenario>
+      <x:scenario label="7730# Aufsatz">
+        <x:context>
+          <record>
+            <leader>#####naa#a22######c#4500</leader>
+            <datafield tag="773" ind1="0" ind2=" ">
+              <subfield code="t">Ein Aufsatz</subfield>
+              <subfield code="w">123456</subfield>
+            </datafield>
+          </record>
+        </x:context>
+        <x:expect label="Indikator 2 gesetzt, SFi ergänzt, leeres SFw" test="/record/datafield[@tag='773']">
+          <datafield tag="773" ind1="0" ind2="8">
+            <subfield code="i">Enthalten in</subfield>
+            <subfield code="t">Ein Aufsatz</subfield>
+            <subfield code="w"></subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+      <x:scenario label="7730# TUT">
+        <x:context>
+          <record>
+            <leader>#####nam#a22######c#4500</leader>
+            <datafield tag="773" ind1="0" ind2=" ">
+              <subfield code="t">Ein Aufsatz</subfield>
+              <subfield code="w">123456</subfield>
+            </datafield>
+          </record>
+        </x:context>
+        <x:expect label="ind2=8, leeres SFw" test="/record/datafield[@tag='773']">
+          <datafield tag="773" ind1="0" ind2="8">
+            <subfield code="t">Ein Aufsatz</subfield>
+            <subfield code="w"></subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+    </x:scenario>
+    <x:scenario label="776SFiErscheint auch als Druck-Ausgabe">
+      <x:context>
+        <datafield tag="776" ind1="0" ind2="8">
+          <subfield code="i">Erscheint auch als Druck-Ausgabe</subfield>
+          <subfield code="z">9781234567890</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="SFi angepasst, SFn eingefügt">
+        <datafield tag="776" ind1="0" ind2="8">
+          <subfield code="i">Erscheint auch als</subfield>
+          <subfield code="n">Druck-Ausgabe</subfield>
+          <subfield code="z">9781234567890</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+
+  </x:scenario>
+
 
 </x:description>

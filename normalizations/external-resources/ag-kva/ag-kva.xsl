@@ -40,6 +40,11 @@
       <xsl:if test="not(controlfield[@tag='007'])">
         <xsl:call-template name="create007" />
       </xsl:if>
+      <xsl:if test="not(datafield[@tag='041'])">
+        <datafield tag="041" ind1=" " ind2=" ">
+          <subfield code="a"></subfield>
+        </datafield>
+      </xsl:if>
       <datafield tag="970" ind1="4" ind2=" ">
         <subfield code="b">{if ($meta('isil')) then $meta('isil') else 'DE-599'}</subfield>
       </datafield>

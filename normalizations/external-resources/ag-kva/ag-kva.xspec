@@ -991,28 +991,5 @@
         </x:expect>
       </x:scenario>
     </x:scenario>
-    <x:scenario label="sort">
-      <x:scenario label="leere Felder und subfelder">
-        <x:context>
-          <record>
-            <datafield tag="653" ind1=" " ind2=" ">Hardcover</datafield>
-            <datafield tag="245" ind1="0" ind2="0">
-              <subfield code="a">Titel</subfield>
-              <subfield code="c"></subfield>
-            </datafield>
-          </record>
-        </x:context>
-        <x:expect label="gelöscht">
-          <record>
-            <datafield tag="245" ind1="0" ind2="0">
-              <subfield code="a">Titel</subfield>
-            </datafield>
-            <datafield tag="970" ind1="4" ind2=" ">
-              <subfield code="b">DE-599</subfield>
-            </datafield>
-          </record>
-        </x:expect>
-      </x:scenario>
-    </x:scenario>
   </x:scenario>
 </x:description>

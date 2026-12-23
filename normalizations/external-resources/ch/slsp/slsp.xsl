@@ -32,24 +32,6 @@
   <xsl:template match="subfield[@code='6']" />
 
   <!--
-      Entferne ID-Nummern, die nicht auf die GND verweisen aus `1XX` und `7XX`.
-      @_marcFields 100 110 111 130 700 710 711 730
-  -->
-  <xsl:template match="datafield[@tag=('100', '110', '111', '130', '700', '710', '711', '730')]/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
-
-  <!--
-      Entferne `024` wenn `$$a` 'permalink.snl.ch' enthält.
-      @_marcFields 024
-  -->
-  <xsl:template match="datafield[@tag='024'][subfield[@code='a'][contains(., 'permalink.snl.ch')]]" />
-
-  <!--
-      Entferne `035`, wenn sie keine EKI, OCLC-Nummer oder ZDB-ID enthält.
-      @_marcFields 035
-  -->
-  <xsl:template match="datafield[@tag='035'][not(subfield[@code='a'][matches(., '^\((DE-599|OCoLC|DE-600)\)')])]" />
-
-  <!--
       Entferne `506$$a`.
       @_marcFields 506
   -->

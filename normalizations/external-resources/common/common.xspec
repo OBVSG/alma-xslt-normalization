@@ -281,6 +281,45 @@
       </x:scenario>
     </x:scenario>
     <x:scenario label="6XX">
+      <x:scenario label="655 mit verschiedenen Indikatoren">
+        <x:context>
+          <datafield tag="655" ind1=" " ind2="0">
+            <subfield code="a">LC-Term, ind2 bleibt</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="8">
+            <subfield code="a">Unbekannter Indikator, kein SF2. Wird zu ind2=4</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="8">
+            <subfield code="a">Unbekannter Indikator, SF2. Wird zu ind2=7</subfield>
+            <subfield code="2">dummyvoc</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="7">
+            <subfield code="a">Indikator 2 = 7, aber kein SF2. Wird zu ind2=4</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="7">
+            <subfield code="a">Indikator 2 = 7, aber SF2 leer. Wird zu ind2=4</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="richtig gesetzt">
+          <datafield tag="655" ind1=" " ind2="0">
+            <subfield code="a">LC-Term, ind2 bleibt</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="4">
+            <subfield code="a">Unbekannter Indikator, kein SF2. Wird zu ind2=4</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="7">
+            <subfield code="a">Unbekannter Indikator, SF2. Wird zu ind2=7</subfield>
+            <subfield code="2">dummyvoc</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="4">
+            <subfield code="a">Indikator 2 = 7, aber kein SF2. Wird zu ind2=4</subfield>
+          </datafield>
+          <datafield tag="655" ind1=" " ind2="4">
+            <subfield code="a">Indikator 2 = 7, aber SF2 leer. Wird zu ind2=4</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+
       <x:scenario label="689$$9">
         <x:context>
           <datafield tag="689" ind1="0" ind2="0">
@@ -332,15 +371,15 @@
           </datafield>
         </x:context>
         <x:expect label="$$w geleert, wenn nicht OBV oder ZDB">
-          <datafield tag="777" ind1=" " ind2=" ">
+          <datafield tag="777" ind1="0" ind2="8">
             <subfield code="a">Dummyvalue</subfield>
             <subfield code="w"></subfield>
           </datafield>
-          <datafield tag="778" ind1=" " ind2=" ">
+          <datafield tag="778" ind1="0" ind2="8">
             <subfield code="a">Der gehört uns</subfield>
             <subfield code="w">(AT-OBV)AC12345678</subfield>
           </datafield>
-          <datafield tag="776" ind1=" " ind2=" ">
+          <datafield tag="776" ind1="0" ind2="8">
             <subfield code="a">Der gehört der ZDB</subfield>
             <subfield code="w">(DE-600)12345-6</subfield>
           </datafield>
@@ -361,6 +400,40 @@
             </datafield>
           </x:expect>
         </x:scenario>
+      </x:scenario>
+      <x:scenario label="77X beliebige Indikatoren">
+        <x:context>
+          <datafield tag="773" ind1=" " ind2=" ">
+            <subfield code="w"></subfield>
+            <subfield code="q">1</subfield>
+          </datafield>
+          <datafield tag="777" ind1="X" ind2="X">
+            <subfield code="w"></subfield>
+            <subfield code="q">2</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="auf 08 gesetzt">
+          <datafield tag="773" ind1="0" ind2="8">
+            <subfield code="w"></subfield>
+            <subfield code="q">1</subfield>
+          </datafield>
+          <datafield tag="777" ind1="0" ind2="8">
+            <subfield code="w"></subfield>
+            <subfield code="q">2</subfield>
+          </datafield>
+        </x:expect>
+      </x:scenario>
+      <x:scenario label="78X beliebige Indikatoren">
+        <x:context>
+          <datafield tag="780" ind1="X" ind2="X">
+            <subfield code="t">Hespéris</subfield>
+          </datafield>
+        </x:context>
+        <x:expect label="ind1 auf '0' gesetzt">
+          <datafield tag="780" ind1="0" ind2="X">
+            <subfield code="t">Hespéris</subfield>
+          </datafield>
+        </x:expect>
       </x:scenario>
     </x:scenario>
     <x:scenario label="8XX">
@@ -592,6 +665,9 @@
           <datafield tag="245" ind1="0" ind2="3">
             <subfield code="a">Das Nichtsortierzeichen im Wandel der Zeit</subfield>
           </datafield>
+          <datafield tag="740" ind1="4" ind2=" ">
+            <subfield code="a">Das Nichtsortierzeichen im Wandel der Zeit</subfield>
+          </datafield>
           <datafield tag="880" ind1="3" ind2="0">
             <subfield code="6">130-00</subfield>
             <subfield code="a">Das Nichtsortierzeichen in Feld 880</subfield>
@@ -599,6 +675,9 @@
         </x:context>
         <x:expect label="Nichtsortierzeichen eingefügt">
           <datafield tag="245" ind1="0" ind2="0">
+            <subfield code="a">&lt;&lt;Das&gt;&gt; Nichtsortierzeichen im Wandel der Zeit</subfield>
+          </datafield>
+          <datafield tag="740" ind1="4" ind2=" ">
             <subfield code="a">&lt;&lt;Das&gt;&gt; Nichtsortierzeichen im Wandel der Zeit</subfield>
           </datafield>
           <datafield tag="880" ind1="3" ind2="0">

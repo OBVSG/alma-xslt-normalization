@@ -52,11 +52,6 @@
   </xsl:template>
 
   <!--
-      Entferne leere Subfelder
-  -->
-  <xsl:template match="subfield[not(text())]" mode="sort" />
-
-  <!--
       Entferne leer Felder
   -->
   <xsl:template match="datafield[not(subfield/text())]" mode="sort" />
