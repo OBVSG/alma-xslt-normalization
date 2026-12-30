@@ -9,6 +9,7 @@
                 expand-text="yes"
                 version="3.0">
 
+  <xsl:import href="../../on-save/src/sort.xsl" />
   <xsl:mode name="sort" on-no-match="shallow-copy" />
 
   <!--
@@ -22,38 +23,11 @@
   </xsl:template>
 
   <!--
-      Sortiere die Subfelder von 600, 610, 630, 650, 651
-      @_marcFields 600 610 630 650 651
+      Behalte leere Subfelder. Dieses Template überschreibt das importiere Template
+      aus `on-save/src/sort.xsl`.
   -->
-  <xsl:template match="datafield[@tag=('600', '610', '611', '630', '650', '651')]" mode="sort">
-    <xsl:call-template name="mrclib:sortSubfieldsToEnd">
-      <xsl:with-param name="sortSpec" select="('0', '1', '2', '3', '4e', '7', '9')" />
-    </xsl:call-template>
+  <xsl:template match="subfield[not(text())]" mode="sort">
+    <xsl:sequence select="." />
   </xsl:template>
-
-  <!--
-      Sortiere die Subfelder von 611
-      @_marcFields 611
-  -->
-  <xsl:template match="datafield[@tag=('611')]" mode="sort">
-    <xsl:call-template name="mrclib:sortSubfieldsToEnd">
-      <xsl:with-param name="sortSpec" select="('0', '1', '2', '3', '4j', '7', '9')" />
-    </xsl:call-template>
-  </xsl:template>
-
-  <!--
-      Sort `689`.
-      @_marcFields 689
-  -->
-  <xsl:template match="datafield[@tag='689']" mode="sort">
-    <xsl:call-template name="mrclib:sortSubfieldsToEnd">
-        <xsl:with-param name="sortSpec" select="('D', 'A', '0', '1', '2', '9')" />
-      </xsl:call-template>
-  </xsl:template>
-
-  <!--
-      Entferne leer Felder
-  -->
-  <xsl:template match="datafield[not(subfield/text())]" mode="sort" />
 
  </xsl:stylesheet>
