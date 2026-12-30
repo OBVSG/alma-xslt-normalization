@@ -12,7 +12,7 @@
       @title External resource: Library of Congress
   -->
   <!--~doc:stylesheet
-      @title loc.xsl
+      @title dlc.xsl
   -->
 
   <xsl:import href="../common/common.xsl" />

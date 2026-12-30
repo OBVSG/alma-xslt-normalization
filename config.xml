@@ -36,9 +36,9 @@
                    main="normalizations/derive-record/tat-ableiten/tat-ableiten.xsl"
                    testMain="normalizations/derive-record/tat-ableiten/tests/tat-ableiten.xspec" />
     <transformation name="Import Library of Congress"
-                   distName="OBV_EXTR_LoC"
-                   main="normalizations/external-resources/libraryOfCongress/loc.xsl"
-                   testMain="normalizations/external-resources/libraryOfCongress/loc.xspec" />
+                   distName="OBV_EXTR_DLC"
+                   main="normalizations/external-resources/libraryOfCongress/dlc.xsl"
+                   testMain="normalizations/external-resources/libraryOfCongress/dlc.xspec" />
     <transformation name="Import AG KVA"
                    distName="OBV_EXTR_AG-KVA"
                    main="normalizations/external-resources/ag-kva/ag-kva.xsl"
