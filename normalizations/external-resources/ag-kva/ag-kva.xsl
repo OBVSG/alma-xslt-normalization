@@ -21,8 +21,8 @@
 
   <xsl:mode on-no-match="shallow-copy" />
 
-  <xsl:import href="../../utils/utils.xsl" />
   <xsl:import href="../common/common.xsl" />
+  <xsl:import href="../../utils/utils.xsl" />
 
   <!--
       Einstiegspunkt für die Transformation. Von hier werden die anderen
@@ -39,6 +39,11 @@
       </xsl:apply-templates>
       <xsl:if test="not(controlfield[@tag='007'])">
         <xsl:call-template name="create007" />
+      </xsl:if>
+      <xsl:if test="not(datafield[@tag='041'])">
+        <datafield tag="041" ind1=" " ind2=" ">
+          <subfield code="a"></subfield>
+        </datafield>
       </xsl:if>
       <datafield tag="970" ind1="4" ind2=" ">
         <subfield code="b">{if ($meta('isil')) then $meta('isil') else 'DE-599'}</subfield>
@@ -76,6 +81,11 @@
                        '700', '710', '711', '730', '751')
                        ]/subfield[@code='2'][.='gnd']" />
 
+  <!--
+      Entferne `$$0` aus 1XX, 240, 7XX, wenn es keine GND-Nummer enthält.
+      @_marcFields 1XX 100 110 111 130 240 7XX 700 710 711 730 751 8XX 800 810 830
+  -->
+  <xsl:template match="datafield[matches(@tag, '^[1267]')]/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
   <!--
       Setze beim BVB `LDR/06=a`, wenn es sich um ein E-Book handelt. Der BVB codiert E-Books mit `LDR/06=m`.
       @_marcFields leader
@@ -221,10 +231,10 @@
   </xsl:template>
 
   <!--
-      Entferne `655#7$$0` bzw. `348##$$0`, wenn es keine GND-Nummer enthält.
+      Entferne `348##$$0`, wenn es keine GND-Nummer enthält.
       @_marcFields 348 655
   -->
-  <xsl:template match="datafield[@tag=('348', '655')]/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
+  <xsl:template match="datafield[@tag='348']/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
 
   <!--
       Ändere `504` auf `520` wenn aus GBV.

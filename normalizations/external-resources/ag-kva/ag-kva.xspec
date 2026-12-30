@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
-               stylesheet="ag-kva.xsl">
+               stylesheet="../../../dist/OBV_EXTR_AG-KVA.xsl">
 
   <x:scenario label="AG KVA">
     <x:scenario label="9er-Felder und Subfelder">

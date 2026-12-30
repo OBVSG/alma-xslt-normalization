@@ -78,12 +78,22 @@
   </xsl:template>
 
   <!--
-      Sortiere die Subfelder von 600, 610, 611, 630, 650, 651
-      @_marcFields 600 610 611 630 650 651
+      Sortiere die Subfelder von 600, 610 630, 650, 651
+      @_marcFields 600 610 630 650 651
   -->
-  <xsl:template match="datafield[@tag=('600', '610', '611', '630', '650', '651')]" mode="sort">
+  <xsl:template match="datafield[@tag=('600', '610', '630', '650', '651')]" mode="sort">
     <xsl:call-template name="mrclib:sortSubfieldsToEnd">
       <xsl:with-param name="sortSpec" select="('0', '1', '2', '3', '4e', '7', '9')" />
+    </xsl:call-template>
+  </xsl:template>
+
+ <!--
+      Sortiere die Subfelder von 611
+      @_marcFields 611
+  -->
+  <xsl:template match="datafield[@tag=('611')]" mode="sort">
+    <xsl:call-template name="mrclib:sortSubfieldsToEnd">
+      <xsl:with-param name="sortSpec" select="('0', '1', '2', '3', '4j', '7', '9')" />
     </xsl:call-template>
   </xsl:template>
 
@@ -115,7 +125,7 @@
                   select="$transformedFields/self::datafield[@tag='689'][@ind1=$ind1][not(@ind2=' ')][subfield[@code='a']/text()]" />
     <xsl:if test="not(@ind2 eq ' ') or $hasTermSequence">
       <xsl:call-template name="mrclib:sortSubfieldsToEnd">
-        <xsl:with-param name="sortSpec" select="('D', '0', '1', '2', '9')" />
+        <xsl:with-param name="sortSpec" select="('A', 'D', '0', '1', '2', '9')" />
       </xsl:call-template>
     </xsl:if>
   </xsl:template>

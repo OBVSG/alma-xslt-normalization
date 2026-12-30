@@ -26,23 +26,6 @@
   <xsl:import href="../ag-kva/ag-kva.xsl" />
   <xsl:include href="348_655.xsl" />
 
-  <xsl:template match="record">
-    <xsl:variable name="meta" select="utils:collect-metadata(.)" />
-    <xsl:variable name="transformedFields" as="node()*">
-      <xsl:apply-templates>
-        <xsl:with-param name="meta" select="$meta" tunnel="yes" />
-      </xsl:apply-templates>
-    </xsl:variable>
-
-    <record>
-      <xsl:apply-templates select="$transformedFields" mode="sort">
-        <xsl:with-param name="transformedFields"
-                        select="$transformedFields" as="item()*" tunnel="yes" />
-        <xsl:sort select="@tag" />
-      </xsl:apply-templates>
-    </record>
-  </xsl:template>
-
   <!--
       Generiere eine EKI in `035` aus `001` des Quelldatensatzes. Weder SLSP
       noch NB liefern eine, also machen wir eine.
@@ -54,6 +37,24 @@
       <subfield code="a">(DE-599){$ekiPrfx}{.}</subfield>
     </datafield>
   </xsl:template>
+
+ <!--
+      Entferne ID-Nummern, die nicht auf die GND verweisen aus `1XX` und `7XX`.
+      @_marcFields 100 110 111 130 700 710 711 730
+  -->
+  <xsl:template match="datafield[@tag=('100', '110', '111', '130', '700', '710', '711', '730')]/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
+
+  <!--
+      Entferne `024` wenn `$$a` 'permalink.snl.ch' enthält.
+      @_marcFields 024
+  -->
+  <xsl:template match="datafield[@tag='024'][subfield[@code='a'][contains(., 'permalink.snl.ch')]]" />
+
+  <!--
+      Entferne `035`, wenn sie keine EKI, OCLC-Nummer oder ZDB-ID enthält.
+      @_marcFields 035
+  -->
+  <xsl:template match="datafield[@tag='035'][not(subfield[@code='a'][matches(., '^\((DE-599|OCoLC|DE-600)\)')])]" />
 
   <!--
       Entferne alle außer dem ersten `$$e` aus `040`.
@@ -118,22 +119,10 @@
       `690` und `691` nach `653`, wenn es keine anderen Standard-6XX gibt.
       @_marcFields 690 691 653
   -->
-  <xsl:template match="datafield[@tag=('690', '691')][not(../datafield[@tag=('600', '610', '611', '630', '650', '651')])]">
+  <xsl:template match="datafield[@tag=('690', '691', '696')][not(../datafield[@tag=('600', '610', '611', '630', '650', '651')])]">
     <datafield tag="653" ind1=" " ind2=" ">
       <xsl:apply-templates select="subfield[not(@code = '2')]" />
     </datafield>
-  </xsl:template>
-
-  <!--
-      Ergänze ein leeres `$$w` in `77X/78X`, wenn kein `$$w` vorhanden ist. Wenn bereits eines da ist, wird es
-      in `common.xsl` bearbeitet.
-      @_marcFields 770 772 773 774 775 776 777 780 785 786 787
-  -->
-  <xsl:template match="datafield[matches(@tag, '^7[78]')][not(subfield[@code='w'])]">
-    <xsl:copy>
-      <xsl:apply-templates select="node()|@*" />
-      <subfield code="w"></subfield>
-    </xsl:copy>
   </xsl:template>
 
   <!--

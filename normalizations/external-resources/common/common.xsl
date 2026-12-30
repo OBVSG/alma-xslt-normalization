@@ -10,6 +10,7 @@
   <xsl:mode on-no-match="shallow-copy" />
   <!--~doc:stylesheet
       Gemeinsame Transformationen für SRU-Importe
+
       @title: Gemeinsame Transformationen für SRU-Importe
   -->
 
@@ -82,7 +83,7 @@
       Füge Nichtsortierzeichen Feldern ein, die entsprechende Indikatoren haben.
       @_marcFields 130 630 730 222 240 242 243 245 830
   -->
-  <xsl:template match="datafield[(@tag = ('130', '630', '730') and @ind1 ne '0')
+  <xsl:template match="datafield[(@tag = ('130', '630', '730', '740') and @ind1 ne '0')
                        or (@tag = ('222', '240', '242', '243', '245', '830') and @ind2 ne '0')]
                        /subfield[@code='a']">
     <subfield code="a">{mrclib:non-filing-chars(.)}</subfield>
@@ -207,6 +208,21 @@
   </xsl:template>
 
   <!--
+      Setze `655 ind2` je mach Sachverhalt.
+      @_marcFields 655
+  -->
+  <xsl:template match="datafield[@tag='655']/@ind2">
+    <xsl:variable name="ind2">
+      <xsl:choose>
+        <xsl:when test=". = ('0', '1', '2', '3', '5', '6')">{.}</xsl:when>
+        <xsl:when test="../subfield[@code='2']/text()">7</xsl:when>
+        <xsl:otherwise>4</xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <xsl:attribute name="ind2">{$ind2}</xsl:attribute>
+  </xsl:template>
+
+  <!--
       Ändere `689 $$9g:...` in `$$g`. Entferne `^g:`.
       @_marcFields 689
   -->
@@ -221,11 +237,41 @@
   <xsl:template match="datafield[@tag=('690', '691')]" />
 
   <!--
-      Entferne Systemnummern aus `7XX/8XX$$w`, außer sie siend aus dem OBV oder der ZDB.
+      Entferne Systemnummern aus `7XX/8XX$$w`, außer sie sind aus dem OBV oder der ZDB.
       @_marcFields 7XX 8XX
   -->
   <xsl:template match="datafield[matches(@tag, '^[78]')]/subfield[@code='w'][not(starts-with(., '(AT-OBV)') or starts-with(., '(DE-600)'))]">
     <subfield code="w"></subfield>
+  </xsl:template>
+
+  <!--
+      Bearbeite `77X` und `78X`.
+
+      Wenn es ein `$$w` mit einer OBV- oder ZDB-Nummer gibt, behalte es; füge ein leeres `$$w` ein.
+      @_marcFields 770 772 773 774 775 776 777 780 785 786 787
+  -->
+  <xsl:template match="datafield[matches(@tag, '^7[78]')]">
+    <xsl:copy>
+      <xsl:apply-templates select="subfield[not(@code='w')]|@*" />
+      <xsl:apply-templates select="subfield[@code='w'][starts-with(., '(AT-OBV)') or starts-with(., '(DE-600)')]" />
+      <subfield code="w"></subfield>
+    </xsl:copy>
+  </xsl:template>
+
+  <!--
+      Setze Indikatoren von `77X` fix auf `08`.
+      @_marcFields 770 772 773 774 775 776 777
+  -->
+  <xsl:template match="datafield[starts-with(@tag, '77')]/(@ind1|@ind2)">
+    <xsl:attribute name="{name()}">{if (name() eq 'ind1') then '0' else '8'}</xsl:attribute>
+  </xsl:template>
+
+  <!--
+      Setze `78X ind1` auf "0".
+      @_marcFields 780 785 786 787
+  -->
+  <xsl:template match="datafield[matches(@tag, '^78[0567]')]/@ind1">
+    <xsl:attribute name="ind1">0</xsl:attribute>
   </xsl:template>
 
   <!--
