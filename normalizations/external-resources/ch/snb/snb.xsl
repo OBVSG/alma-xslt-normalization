@@ -113,6 +113,17 @@
   <xsl:template match="datafield[@tag='500'][subfield[@code='a'][.='Katalogisat maschinell erstellt']]" />
 
   <!--
+      Verschiebe `501`, `504`, `509`, `588` nach `500`. Ignoriere numerische Subfelder. Ziehe alle
+      alphabetischen Subfelder mit ", " in ein `$$a` zusammen.
+      @_marcFields 501 504 505 509 588 500
+  -->
+  <xsl:template match="datafield[@tag=('501', '504', '509', '588') or (@tag='505' and @ind1='2' and @ind2=' ')]">
+    <datafield tag="500" ind1=" " ind2=" ">
+      <subfield code="a">{string-join(subfield[matches(@code, '[a-z]')], ', ')}</subfield>
+    </datafield>
+  </xsl:template>
+
+  <!--
       Lösche `5061#`.
       @_marcFields 506
   -->
@@ -123,6 +134,14 @@
       @_marcFields 516
   -->
   <xsl:template match="datafield[@tag='516'][subfield[@code='a'][matches(., 'pdf', 'i')]]" />
+
+  <!--
+      Verschiebe `659` nach `653`.
+      @_marcFields 659 653
+  -->
+  <xsl:template match="datafield[@tag='659']/@tag">
+    <xsl:attribute name="tag">653</xsl:attribute>
+  </xsl:template>
 
   <!--
       Bearbeite `773`:
@@ -164,5 +183,26 @@
   -->
   <xsl:template match="datafield[@tag='856'][subfield[@code='u'][contains(., 'fonoteca')]]" />
 
+  <!--
+      Wandle `998` in `856` um. Erstelle `$$3`, wenn nötig/möglich.
+      @_marcFields 998 856
+  -->
+  <xsl:template match="datafield[@tag='998']">
+    <datafield tag="856" ind1="{@ind1}" ind2="{@ind2}">
+      <xsl:apply-templates select="subfield[not(@code='y')]" />
+      <xsl:choose>
+        <xsl:when test="not(subfield[@code='3']) and @ind2 eq '0'">
+          <subfield code="3">Volltext</subfield>
+        </xsl:when>
+        <xsl:when test="not(subfield[@code='3']) and subfield[@code='u'][contains(., 'toc')]">
+          <subfield code="3">Inhaltsverzeichnis</subfield>
+        </xsl:when>
+        <xsl:when test="not(subfield[@code='3']) and subfield[@code='y']">
+          <subfield code="3">{subfield[@code='y']}</subfield>
+        </xsl:when>
+        <xsl:otherwise />
+      </xsl:choose>
+    </datafield>
+  </xsl:template>
 
 </xsl:stylesheet>

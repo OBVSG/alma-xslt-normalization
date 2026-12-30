@@ -187,6 +187,63 @@
         </datafield>
       </x:expect>
     </x:scenario>
+    <x:scenario label="diverse 5XX">
+      <x:context>
+        <datafield tag="501" ind1=" " ind2=" ">
+          <subfield code="a">501SFa</subfield>
+        </datafield>
+        <datafield tag="504" ind1=" " ind2=" ">
+          <subfield code="a">504SFa</subfield>
+          <subfield code="0">(ABC)123456</subfield>
+        </datafield>
+        <datafield tag="505" ind1="2" ind2=" ">
+          <subfield code="a">5052#SFa</subfield>
+          <subfield code="g">5052#SFg</subfield>
+        </datafield>
+        <datafield tag="505" ind1="0" ind2="8">
+          <subfield code="t">50508SFt - bleibt</subfield>
+        </datafield>
+        <datafield tag="509" ind1="X" ind2="X">
+          <subfield code="a">509XXSFa</subfield>
+          <subfield code="b">509XXSFb</subfield>
+        </datafield>
+        <datafield tag="588" ind1="1" ind2=" ">
+          <subfield code="a">5881#SFa</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="nach 500 verschoben">
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">501SFa</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">504SFa</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">5052#SFa, 5052#SFg</subfield>
+        </datafield>
+        <datafield tag="505" ind1="8" ind2="0">
+          <subfield code="t">50508SFt - bleibt</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">509XXSFa, 509XXSFb</subfield>
+        </datafield>
+        <datafield tag="500" ind1=" " ind2=" ">
+          <subfield code="a">5881#SFa</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
+    <x:scenario label="659">
+      <x:context>
+        <datafield tag="659" ind1=" " ind2=" ">
+          <subfield code="a">659SFa</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="nach 653 verschoben">
+        <datafield tag="653" ind1=" " ind2=" ">
+          <subfield code="a">659SFa</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
     <x:scenario label="773">
       <x:scenario label="77308">
         <x:context>
@@ -247,7 +304,40 @@
         </datafield>
       </x:expect>
     </x:scenario>
-
+    <x:scenario label="998">
+      <x:context>
+        <datafield tag="998" ind1="4" ind2=" ">
+          <subfield code="u">url</subfield>
+          <subfield code="y">alles</subfield>
+        </datafield>
+        <datafield tag="998" ind1="4" ind2="0">
+          <subfield code="u">url2</subfield>
+        </datafield>
+        <datafield tag="998" ind1="4" ind2=" ">
+          <subfield code="u">https://www.example.org/toc/12345</subfield>
+        </datafield>
+        <datafield tag="998" ind1="4" ind2=" ">
+          <subfield code="u">https://www.example.org/nop/12345</subfield>
+        </datafield>
+      </x:context>
+      <x:expect label="nach 856 transferiert">
+        <datafield tag="856" ind1="4" ind2=" ">
+          <subfield code="u">url</subfield>
+          <subfield code="3">alles</subfield>
+        </datafield>
+        <datafield tag="856" ind1="4" ind2="0">
+          <subfield code="u">url2</subfield>
+          <subfield code="3">Volltext</subfield>
+        </datafield>
+        <datafield tag="856" ind1="4" ind2=" ">
+          <subfield code="u">https://www.example.org/toc/12345</subfield>
+          <subfield code="3">Inhaltsverzeichnis</subfield>
+        </datafield>
+        <datafield tag="856" ind1="4" ind2=" ">
+          <subfield code="u">https://www.example.org/nop/12345</subfield>
+        </datafield>
+      </x:expect>
+    </x:scenario>
   </x:scenario>
 
 
