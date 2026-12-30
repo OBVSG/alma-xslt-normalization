@@ -30,6 +30,7 @@ docs:
   stage: docs
   script:
     - mkdir docs
+    - if [ -d assets ]; then cp -r assets docs; fi
     - xdocgen --language de --config-file ./config.xml
   artifacts:
     paths:

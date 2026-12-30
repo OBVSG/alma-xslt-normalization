@@ -21,8 +21,8 @@
 
   <xsl:mode on-no-match="shallow-copy" />
 
-  <xsl:import href="../../utils/utils.xsl" />
   <xsl:import href="../common/common.xsl" />
+  <xsl:import href="../../utils/utils.xsl" />
 
   <!--
       Einstiegspunkt für die Transformation. Von hier werden die anderen
@@ -231,10 +231,10 @@
   </xsl:template>
 
   <!--
-      Entferne `655#7$$0` bzw. `348##$$0`, wenn es keine GND-Nummer enthält.
+      Entferne `348##$$0`, wenn es keine GND-Nummer enthält.
       @_marcFields 348 655
   -->
-  <xsl:template match="datafield[@tag=('348', '655')]/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
+  <xsl:template match="datafield[@tag='348']/subfield[@code='0'][not(starts-with(., '(DE-588)'))]" />
 
   <!--
       Ändere `504` auf `520` wenn aus GBV.

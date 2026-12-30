@@ -10,6 +10,7 @@
   <xsl:mode on-no-match="shallow-copy" />
   <!--~doc:stylesheet
       Gemeinsame Transformationen für SRU-Importe
+
       @title: Gemeinsame Transformationen für SRU-Importe
   -->
 
