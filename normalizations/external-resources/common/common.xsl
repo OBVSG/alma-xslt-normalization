@@ -236,11 +236,25 @@
   <xsl:template match="datafield[@tag=('690', '691')]" />
 
   <!--
-      Entferne Systemnummern aus `7XX/8XX$$w`, außer sie siend aus dem OBV oder der ZDB.
+      Entferne Systemnummern aus `7XX/8XX$$w`, außer sie sind aus dem OBV oder der ZDB.
       @_marcFields 7XX 8XX
   -->
   <xsl:template match="datafield[matches(@tag, '^[78]')]/subfield[@code='w'][not(starts-with(., '(AT-OBV)') or starts-with(., '(DE-600)'))]">
     <subfield code="w"></subfield>
+  </xsl:template>
+
+  <!--
+      Bearbeite `77X` und `78X`.
+
+      Wenn es ein `$$w` mit einer OBV- oder ZDB-Nummer gibt, behalte es; füge ein leeres `$$w` ein.
+      @_marcFields 770 772 773 774 775 776 777 780 785 786 787
+  -->
+  <xsl:template match="datafield[matches(@tag, '^7[78]')]">
+    <xsl:copy>
+      <xsl:apply-templates select="subfield[not(@code='w')]|@*" />
+      <xsl:apply-templates select="subfield[@code='w'][starts-with(., '(AT-OBV)') or starts-with(., '(DE-600)')]" />
+      <subfield code="w"></subfield>
+    </xsl:copy>
   </xsl:template>
 
   <!--

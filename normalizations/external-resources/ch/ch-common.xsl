@@ -126,18 +126,6 @@
   </xsl:template>
 
   <!--
-      Ergänze ein leeres `$$w` in `77X/78X`, wenn kein `$$w` vorhanden ist. Wenn bereits eines da ist, wird es
-      in `common.xsl` bearbeitet.
-      @_marcFields 770 772 773 774 775 776 777 780 785 786 787
-  -->
-  <xsl:template match="datafield[matches(@tag, '^7[78]')][not(subfield[@code='w'])]">
-    <xsl:copy>
-      <xsl:apply-templates select="node()|@*" />
-      <subfield code="w"></subfield>
-    </xsl:copy>
-  </xsl:template>
-
-  <!--
       Dedupliziere Felder `830` anhand `$$v`. `@priority="1"` weil es sonst zu Ambiguitäten mit einer
       Regel in `common.xsl` kommt.
       @_marcFields 830
